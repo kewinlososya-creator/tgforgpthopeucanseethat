@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Telegram Life</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail" aria-label="Основная навигация">
+      <button class="rail-button active" data-view="chats" title="Чаты">☰</button>
+      <button class="rail-button" data-view="contacts" title="Контакты">♙</button>
+      <div class="rail-spacer"></div>
+      <button class="rail-button" data-view="market" title="Маркет">◇</button>
+      <button class="rail-button" data-view="profile" title="Профиль">◉</button>
+      <button class="rail-avatar" data-view="character" title="Персонаж">K</button>
+    </aside>
+    <aside class="sidebar" id="sidebar">
+      <header class="sidebar-header">
+        <button class="menu-button" aria-label="Меню">☰</button>
+        <div class="search-wrap"><span>⌕</span><input id="search" placeholder="Поиск" autocomplete="off"></div>
+        <button class="compose-button" id="newChat" title="Новое сообщение">✎</button>
+      </header>
+      <nav class="folder-tabs" aria-label="Папки">
+        <button class="folder-tab selected" data-folder="all">Все чаты</button>
+        <button class="folder-tab" data-folder="personal">Личные</button>
+        <button class="folder-tab" data-folder="groups">Группы</button>
+      </nav>
+      <div class="chat-list" id="chatList"></div>
+      <footer class="sidebar-footer">
+        <span class="connection-dot"></span>
+        <span>Симуляция активна</span>
+        <span class="footer-version">preview 0.1</span>
+      </footer>
+    </aside>
+    <main class="conversation" id="conversation">
+      <section class="empty-state" id="emptyState">
+        <div class="empty-illustration">✉</div>
+        <h2>Telegram Life</h2>
+        <p>Выбери чат, чтобы начать общение</p>
+      </section>
+      <section class="chat-view hidden" id="chatView">
+        <header class="chat-header">
+          <button class="back-button" id="backButton" aria-label="Назад">‹</button>
+          <div class="avatar chat-header-avatar" id="headerAvatar"></div>
+          <div class="chat-heading">
+            <div class="chat-heading-name" id="headerName"></div>
+            <div class="chat-heading-status" id="headerStatus"></div>
+          </div>
+          <button class="header-action" id="openProfile" title="Профиль">♙</button>
+          <button class="header-action" title="Поиск в чате">⌕</button>
+          <button class="header-action" title="Ещё">⋮</button>
+        </header>
+        <div class="messages-area" id="messagesArea">
+          <div class="date-pill">Сегодня</div>
+          <div class="messages" id="messages"></div>
+        </div>
+        <form class="composer" id="composer">
+          <button type="button" class="composer-icon" title="Прикрепить">＋</button>
+          <input id="messageInput" placeholder="Сообщение" autocomplete="off">
+          <button type="button" class="composer-icon emoji-button" title="Эмодзи">☺</button>
+          <button class="send-button" type="submit" aria-label="Отправить">➤</button>
+        </form>
+      </section>
+    </main>
+    <aside class="details-panel hidden" id="detailsPanel">
+      <header class="details-header"><button id="closeDetails">‹</button><span>Информация</span></header>
+      <div id="detailsContent"></div>
+    </aside>
+    <section class="market-view hidden" id="marketView">
+      <header class="section-top"><div><div class="eyebrow">TELEGRAM LIFE</div><h1>Маркетплейс</h1><p>Коллекционные предметы и цифровые подарки</p></div><div class="wallet-chip">◈ <span id="walletBalance">2 450</span> TON</div></header>
+      <div class="market-toolbar"><div class="market-tabs"><button class="selected">Все предметы</button><button>Подарки</button><button>NFT</button></div><span class="market-note">Игровой рынок · без реальных транзакций</span></div>
+      <div class="market-grid" id="marketGrid"></div>
+    </section>
+    <section class="profile-view hidden" id="profileView">
+      <div class="profile-cover"></div><div class="profile-card">
+        <div class="profile-avatar">K</div><button class="edit-profile">Изменить профиль</button>
+        <h1>Kevin</h1><div class="profile-handle">@kevin_life · в сети</div>
+        <p class="profile-bio">Создаю свою историю. Коллекционирую цифровые вещи.</p>
+        <div class="profile-stats"><div><b>12</b><span>Контакты</span></div><div><b>4</b><span>Подарка</span></div><div><b>2 450</b><span>Баланс TON</span></div></div>
+        <h3>Коллекция</h3><div class="collection-row"><div class="collectible blue">✦</div><div class="collectible pink">♢</div><div class="collectible gold">☼</div><div class="collectible violet">◈</div></div>
+      </div>
+    </section>
+    <section class="character-view hidden" id="characterView">
+      <div class="character-card"><div class="eyebrow">ТВОЯ ИСТОРИЯ</div><div class="character-avatar">K</div><h1>Kevin</h1><p class="muted">@kevin_life · начинающий инфлюенсер</p>
+        <div class="character-level"><div><span>Уровень 1</span><b>120 / 500 XP</b></div><div class="progress"><i></i></div></div>
+        <div class="character-stats"><div><span>Баланс</span><b>2 450 TON</b></div><div><span>Подписчики</span><b>128</b></div><div><span>Репутация</span><b>Новичок</b></div><div><span>Коллекция</span><b>4 предмета</b></div></div>
+      </div>
+    </section>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Разделы">
+      <button class="mobile-nav-button active" data-view="chats"><span>☰</span><small>Чаты</small></button>
+      <button class="mobile-nav-button" data-view="contacts"><span>♙</span><small>Контакты</small></button>
+      <button class="mobile-nav-button" data-view="market"><span>◇</span><small>Маркет</small></button>
+      <button class="mobile-nav-button" data-view="profile"><span>◉</span><small>Профиль</small></button>
+      <button class="mobile-nav-button" data-view="character"><span>K</span><small>Персонаж</small></button>
+    </nav>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>
